@@ -1,0 +1,23 @@
+body{
+font-family:Arial;
+text-align:center;
+padding:30px;
+}
+
+#products{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+width:180px;
+padding:20px;
+border:1px solid gray;
+border-radius:10px;
+}
+
+button{
+padding:8px 15px;
+}

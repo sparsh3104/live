@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Drag Drop List</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Drag and Drop List</h2>
+
+<ul id="list">
+<li draggable="true">HTML</li>
+<li draggable="true">CSS</li>
+<li draggable="true">JavaScript</li>
+<li draggable="true">React</li>
+</ul>
+
+<script>
+let dragItem;
+
+let items = document.querySelectorAll("#list li");
+
+items.forEach(function(item)
+{
+item.addEventListener("dragstart", function()
+{
+dragItem = this;
+});
+
+item.addEventListener("dragover", function(e)
+{
+e.preventDefault();
+});
+
+item.addEventListener("drop", function()
+{
+let temp = this.innerHTML;
+this.innerHTML = dragItem.innerHTML;
+dragItem.innerHTML = temp;
+});
+});
+</script>
+
+</body>
+</html>

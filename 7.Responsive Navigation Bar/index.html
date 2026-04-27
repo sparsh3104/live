@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Navbar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="nav">
+<a href="#" onclick="show('Welcome to Home Page')">Home</a>
+<a href="#" onclick="show('This is About Page')">About</a>
+
+<div class="drop">
+<button onclick="menu()">Services ▼</button>
+
+<div id="list" class="list">
+<a href="#" onclick="show('Web Design Service')">Web Design</a>
+<a href="#" onclick="show('SEO Service')">SEO</a>
+<a href="#" onclick="show('App Development Service')">App Dev</a>
+</div>
+</div>
+
+<a href="#" onclick="show('Contact Us Page')">Contact</a>
+</div>
+
+<div class="content">
+<h2 id="text">Welcome to Home Page</h2>
+</div>
+
+<script>
+function menu()
+{
+let x=document.getElementById("list");
+
+if(x.style.display=="block")
+x.style.display="none";
+else
+x.style.display="block";
+}
+
+function show(msg)
+{
+document.getElementById("text").innerHTML=msg;
+document.getElementById("list").style.display="none";
+}
+</script>
+
+</body>
+</html>

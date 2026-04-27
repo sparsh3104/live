@@ -1,0 +1,27 @@
+body{
+font-family:Arial;
+text-align:center;
+padding:30px;
+}
+
+.box{
+width:60%;
+margin:15px auto;
+}
+
+button{
+width:100%;
+padding:12px;
+background:black;
+color:white;
+border:none;
+font-size:16px;
+cursor:pointer;
+}
+
+.ans{
+display:none;
+padding:10px;
+background:lightgray;
+margin:0;
+}

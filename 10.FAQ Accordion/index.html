@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FAQ Accordion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>FAQ Accordion</h2>
+
+<div class="box">
+<button onclick="show(0)">What is HTML?</button>
+<p class="ans">HTML is HyperText Markup Language.</p>
+</div>
+
+<div class="box">
+<button onclick="show(1)">What is CSS?</button>
+<p class="ans">CSS is used for styling webpages.</p>
+</div>
+
+<div class="box">
+<button onclick="show(2)">What is JavaScript?</button>
+<p class="ans">JavaScript adds interactivity to webpages.</p>
+</div>
+
+<script>
+function show(n)
+{
+let x = document.getElementsByClassName("ans");
+
+if(x[n].style.display=="block")
+x[n].style.display="none";
+else
+x[n].style.display="block";
+}
+</script>
+
+</body>
+</html>

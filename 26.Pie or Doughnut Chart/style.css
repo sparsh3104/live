@@ -1,0 +1,16 @@
+body{
+margin:0;
+font-family:Arial;
+background:#f2f2f2;
+padding:30px;
+text-align:center;
+}
+
+.box{
+width:55%;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}

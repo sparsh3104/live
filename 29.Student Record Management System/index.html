@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Record Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+<h2>Student Record Management</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="text" id="roll" placeholder="Enter Roll No">
+<input type="text" id="branch" placeholder="Enter Branch">
+
+<button onclick="saveData()">Save</button>
+<button onclick="getData()">Show Records</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+async function saveData()
+{
+let data={
+name:document.getElementById("name").value,
+roll:document.getElementById("roll").value,
+branch:document.getElementById("branch").value
+};
+
+await fetch("/save",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+
+alert("Record Saved");
+}
+
+async function getData()
+{
+let res=await fetch("/show");
+let data=await res.json();
+
+let output="";
+
+data.forEach(function(item)
+{
+output += `
+<p>
+${item.name} |
+${item.roll} |
+${item.branch}
+</p>`;
+});
+
+document.getElementById("result").innerHTML=output;
+}
+</script>
+
+</body>
+</html>

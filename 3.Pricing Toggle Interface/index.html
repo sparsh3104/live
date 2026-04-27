@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pricing Toggle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Subscription Plans</h2>
+
+<button onclick="showMonthly()">Monthly</button>
+<button onclick="showYearly()">Yearly</button>
+
+<div class="card">
+    <h3>Basic Plan</h3>
+    <p id="basic">₹499 / Month</p>
+</div>
+
+<div class="card">
+    <h3>Premium Plan</h3>
+    <p id="premium">₹999 / Month</p>
+</div>
+
+<script>
+function showMonthly()
+{
+    document.getElementById("basic").innerHTML = "₹499 / Month";
+    document.getElementById("premium").innerHTML = "₹999 / Month";
+}
+
+function showYearly()
+{
+    document.getElementById("basic").innerHTML = "₹4999 / Year";
+    document.getElementById("premium").innerHTML = "₹9999 / Year";
+}
+</script>
+
+</body>
+</html>

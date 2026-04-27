@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Glossary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Digital Glossary</h2>
+
+<input type="text" id="search" placeholder="Search Tag..." onkeyup="filterTable()">
+
+<table id="myTable">
+<tr>
+    <th>Tag</th>
+    <th>Use</th>
+    <th>Example</th>
+</tr>
+
+<tr>
+    <td>&lt;b&gt;</td>
+    <td>Bold Text</td>
+    <td><b>Bold</b></td>
+</tr>
+
+<tr>
+    <td>&lt;i&gt;</td>
+    <td>Italic Text</td>
+    <td><i>Italic</i></td>
+</tr>
+
+<tr>
+    <td>&lt;u&gt;</td>
+    <td>Underline Text</td>
+</tr>
+
+<tr>
+    <td>&lt;mark&gt;</td>
+    <td>Highlighted Text</td>
+</tr>
+
+<tr>
+    <td>&lt;small&gt;</td>
+    <td>Small Text</td>
+</tr>
+</table>
+
+<script>
+function filterTable() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let rows = document.querySelectorAll("#myTable tr");
+
+    for(let i=1; i<rows.length; i++) {
+        let text = rows[i].innerText.toLowerCase();
+
+        if(text.includes(input))
+            rows[i].style.display = "";
+        else
+            rows[i].style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>

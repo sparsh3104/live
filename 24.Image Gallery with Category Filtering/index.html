@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Image Gallery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Image Gallery</h2>
+
+<button onclick="filter('all')">All</button>
+<button onclick="filter('nature')">Nature</button>
+<button onclick="filter('cars')">Cars</button>
+<button onclick="filter('animals')">Animals</button>
+
+<div class="gallery">
+
+<img src="n1.jpg" class="nature">
+<img src="n2.jpg" class="nature">
+
+<img src="c1.jpg" class="cars">
+<img src="c2.jpg" class="cars">
+
+<img src="a1.jpg" class="animals">
+<img src="a2.jpg" class="animals">
+
+</div>
+
+<script>
+function filter(name)
+{
+let imgs = document.querySelectorAll(".gallery img");
+
+imgs.forEach(function(img)
+{
+if(name=="all" || img.classList.contains(name))
+img.style.display="block";
+else
+img.style.display="none";
+});
+}
+</script>
+
+</body>
+</html>

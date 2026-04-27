@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Bar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Skill Bar Component</h2>
+
+<input type="text" id="skill" placeholder="Enter Skill Name">
+<input type="number" id="percent" placeholder="Enter Percentage">
+
+<button onclick="addSkill()">Add</button>
+<button onclick="clearSkills()">Delete All</button>
+
+<div id="result"></div>
+
+<script>
+function addSkill()
+{
+    let skill = document.getElementById("skill").value;
+    let percent = document.getElementById("percent").value;
+
+    let data = `
+    <div class="skillBox">
+        <p>${skill} - ${percent}%</p>
+        <div class="bar">
+            <div class="fill" style="width:${percent}%"></div>
+        </div>
+    </div>`;
+
+    document.getElementById("result").innerHTML += data;
+
+    document.getElementById("skill").value = "";
+    document.getElementById("percent").value = "";
+}
+
+function clearSkills()
+{
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

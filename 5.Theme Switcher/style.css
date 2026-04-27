@@ -1,0 +1,16 @@
+body{
+font-family:Arial;
+text-align:center;
+padding:50px;
+background:white;
+color:black;
+}
+
+button{
+padding:10px 20px;
+}
+
+.dark{
+background:black;
+color:white;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+<h2>Event Registration System</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="email" id="email" placeholder="Enter Email">
+<input type="text" id="event" placeholder="Enter Event Name">
+
+<button onclick="saveData()">Register</button>
+<button onclick="showData()">Show Participants</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+async function saveData()
+{
+let data={
+name:document.getElementById("name").value,
+email:document.getElementById("email").value,
+event:document.getElementById("event").value
+};
+
+await fetch("/save",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+
+alert("Registration Successful");
+}
+
+async function showData()
+{
+let res=await fetch("/show");
+let data=await res.json();
+
+let output="";
+
+data.forEach(function(item)
+{
+output += `
+<p>
+${item.name} |
+${item.email} |
+${item.event}
+</p>`;
+});
+
+document.getElementById("result").innerHTML=output;
+}
+</script>
+
+</body>
+</html>

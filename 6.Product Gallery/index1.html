@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Gallery</title>
+<link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<h2>Product Gallery</h2>
+
+<div id="products"></div>
+
+<script>
+let data = [
+{name:"Shoes", price:"₹999", img:"shoes.png"},
+{name:"Watch", price:"₹1499", img:"watch.png"},
+{name:"Bag", price:"₹799", img:"bag.png"}
+];
+
+let output = "";
+
+data.forEach(function(item)
+{
+output += `
+<div class="card">
+<img src="${item.img}">
+<h3>${item.name}</h3>
+<p>${item.price}</p>
+<button onclick="buy('${item.name}')">Buy Now</button>
+</div>
+`;
+});
+
+document.getElementById("products").innerHTML = output;
+
+function buy(name)
+{
+alert(name + " Purchased!");
+}
+</script>
+
+</body>
+</html>

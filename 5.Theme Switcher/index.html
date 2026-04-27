@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Theme Switcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Theme Switcher</h2>
+
+<button onclick="theme()">Switch Theme</button>
+
+<script>
+if(localStorage.mode=="dark")
+document.body.className="dark";
+
+function theme()
+{
+if(document.body.className=="dark")
+{
+document.body.className="";
+localStorage.mode="light";
+}
+else
+{
+document.body.className="dark";
+localStorage.mode="dark";
+}
+}
+</script>
+
+</body>
+</html>

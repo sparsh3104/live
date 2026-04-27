@@ -1,0 +1,1 @@
+1. Develop a Digital Glossary that displays HTML formatting tags in a table and allows users to filter the content dynamically using a search bar.

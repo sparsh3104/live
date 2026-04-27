@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Previewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Real-Time Profile Previewer</h2>
+
+<input type="text" id="name" placeholder="Enter Name" onkeyup="preview()">
+<input type="email" id="email" placeholder="Enter Email" onkeyup="preview()">
+<textarea id="bio" placeholder="Enter Bio" onkeyup="preview()"></textarea>
+
+<div class="card">
+    <h3 id="showName">Your Name</h3>
+    <p id="showEmail">your@email.com</p>
+    <p id="showBio">Your bio appears here</p>
+</div>
+
+<script>
+function preview()
+{
+    document.getElementById("showName").innerHTML =
+    document.getElementById("name").value;
+
+    document.getElementById("showEmail").innerHTML =
+    document.getElementById("email").value;
+
+    document.getElementById("showBio").innerHTML =
+    document.getElementById("bio").value;
+}
+</script>
+
+</body>
+</html>
